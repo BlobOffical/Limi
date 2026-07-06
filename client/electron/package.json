@@ -1,0 +1,69 @@
+{
+  "name": "@limi/client-electron",
+  "version": "1.0.0",
+  "description": "Limi - Cross-platform Time Limiter Client",
+  "main": "dist/electron/main.js",
+  "homepage": "./",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently npm:electron-dev npm:react-dev",
+    "react-dev": "react-scripts start",
+    "electron-dev": "wait-on http://localhost:3000 && electron .",
+    "build": "npm run build:react && npm run build:electron",
+    "build:react": "react-scripts build",
+    "build:electron": "electron-builder",
+    "build:win": "npm run build:react && electron-builder --win --publish never",
+    "build:mac": "npm run build:react && electron-builder --mac --publish never",
+    "build:linux": "npm run build:react && electron-builder --linux --publish never",
+    "build:all": "npm run build:react && electron-builder -mwl --publish never",
+    "eject": "react-scripts eject"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-scripts": "5.0.1",
+    "electron-squirrel-startup": "^1.1.0",
+    "axios": "^1.5.0"
+  },
+  "devDependencies": {
+    "electron": "^latest",
+    "electron-builder": "^24.6.4",
+    "wait-on": "^7.0.1",
+    "concurrently": "^8.2.0",
+    "@types/react": "^18.2.14",
+    "@types/react-dom": "^18.2.6"
+  },
+  "build": {
+    "appId": "com.limi.app",
+    "productName": "Limi",
+    "files": [
+      "dist/electron/**/*",
+      "build/**/*",
+      "node_modules/**/*"
+    ],
+    "directories": {
+      "buildResources": "assets"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "certificateFile": null,
+      "certificatePassword": null
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.utilities"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ]
+    }
+  }
+}

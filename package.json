@@ -1,0 +1,22 @@
+{
+  "name": "limi",
+  "version": "1.0.0",
+  "description": "Parental Control & Time Limiter for Windows, macOS, and Linux",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend",
+    "client/electron",
+    "shared"
+  ],
+  "scripts": {
+    "install:all": "npm install && npm install --workspaces",
+    "dev": "npm run dev --workspaces",
+    "build": "npm run build --workspaces",
+    "lint": "npm run lint --workspaces",
+    "test": "npm run test --workspaces"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}
